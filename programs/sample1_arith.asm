@@ -1,6 +1,8 @@
 # sample1_arith.asm
 # Pure ALU workload with dependencies and independent ops.
 
+# LOAD r1, [5]
+# LOAD r0, [1]
 ADD r1, r0, r0
 ADD r2, r0, r0
 MUL r3, r1, r2
