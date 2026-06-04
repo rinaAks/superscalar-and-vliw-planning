@@ -63,6 +63,10 @@ def pipeline_score(cap, ins) -> int:
         return -len(cap.ex_ops)
 
     if ins.op in (Op.LOAD, Op.STORE):
+        # mem-only конвейеры лучше для memory-инструкций,
+        # а универсальные остальным отдаются
+        if cap.has_mem and not cap.has_ex:
+            return -1
         return 0 if cap.has_mem else 100
 
     return 0
