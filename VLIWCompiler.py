@@ -28,7 +28,7 @@ class VLIWCompiler:
 
         offline = SuperscalarSimulator(
             pipelines=pipelines,
-            window_size=1,
+            window_size=max(1, len(program)),
             max_cycles=max(1000, len(program) * 32),
         )
         fake_state = CPUState(regs=[0] * 16, mem={i: i * 5 for i in range(128)})
